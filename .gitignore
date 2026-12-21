@@ -1,0 +1,5 @@
+# Simulation build & waveform outputs
+sim/*.vvp
+sim/*.vcd
+sim/*.fst
+*.log
