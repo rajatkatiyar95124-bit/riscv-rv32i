@@ -1,13 +1,13 @@
-# Synthesize full RV32I single-cycle core targeting Lattice iCE40
+# Synthesize standalone RV32I single-cycle core (IMEM & DMEM as external memories)
 read_verilog -sv -DSYNTHESIS -Irtl \
     rtl/alu.sv \
     rtl/regfile.sv \
     rtl/imm_gen.sv \
     rtl/control.sv \
     rtl/alu_control.sv \
-    rtl/dmem.sv \
     rtl/cpu_top.sv \
-    synth/imem_bb.sv
+    synth/imem_bb.sv \
+    synth/dmem_bb.sv
 
 hierarchy -check -top cpu_top
 synth_ice40 -top cpu_top
