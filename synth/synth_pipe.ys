@@ -1,0 +1,17 @@
+# Synthesize standalone 5-stage pipelined RV32I core (IMEM & DMEM external)
+read_verilog -sv -DSYNTHESIS -Irtl \
+    rtl/alu.sv \
+    rtl/regfile.sv \
+    rtl/imm_gen.sv \
+    rtl/control.sv \
+    rtl/alu_control.sv \
+    rtl/forwarding_unit.sv \
+    rtl/hazard_unit.sv \
+    rtl/cpu_pipe.sv \
+    synth/imem_bb.sv \
+    synth/dmem_bb.sv
+
+hierarchy -check -top cpu_pipe
+synth_ice40 -top cpu_pipe
+ltp -noff
+stat
