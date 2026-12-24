@@ -32,9 +32,14 @@ module dmem #(
     end
 `endif
 
-    // Synchronous little-endian writes (sb, sh, sw)
+    // Synchronous little-endian writes (sb, sh, sw) + MMIO console
     always_ff @(posedge clk) begin
         if (mem_write) begin
+`ifndef SYNTHESIS
+            if (addr == 32'h1000_0000) begin
+                $write("%c", wdata[7:0]);
+            end else
+`endif
             case (funct3)
                 3'b000: begin // sb (store byte)
                     case (byte_off)
