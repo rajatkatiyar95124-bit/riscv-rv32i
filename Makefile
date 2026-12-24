@@ -22,6 +22,8 @@ test:
 	$(VVP) $(SIM_DIR)/dmem.vvp
 	$(IVERILOG) -o $(SIM_DIR)/cpu_top.vvp $(RTL_ALL) tb/tb_cpu_top.sv
 	$(VVP) $(SIM_DIR)/cpu_top.vvp
+	$(IVERILOG) -o $(SIM_DIR)/fib.vvp     $(RTL_ALL) tb/tb_fib.sv
+	$(VVP) $(SIM_DIR)/fib.vvp
 
 wave:
 	gtkwave $(SIM_DIR)/cpu_top.vcd
