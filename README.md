@@ -1,6 +1,6 @@
 # RISC-V RV32I Processor in SystemVerilog
 
-[[https://github.com/rajatkatiyar95124-bit/riscv-rv32i/actions/workflows/ci.yml/badge.svg]](https://github.com/rajatkatiyar95124-bit/riscv-rv32i/actions/workflows/ci.yml)
+[![RV32I CI](https://github.com/rajatkatiyar95124-bit/riscv-rv32i/actions/workflows/ci.yml/badge.svg)](https://github.com/rajatkatiyar95124-bit/riscv-rv32i/actions/workflows/ci.yml)
 
 A synthesizable RISC-V RV32I base integer processor written from scratch in SystemVerilog (`always_ff` / `always_comb`, hardwired `x0 = 0`, zero magic numbers). Includes both a **single-cycle golden core** (`cpu_top`) and a **5-stage pipelined core** (`cpu_pipe` with forwarding, hazard detection, and static predict-not-taken branch flushing), verified with **1,521 self-checking checks**, strict `verilator --lint-only -Wall` CI, and **Yosys 0.52 (Lattice iCE40)** synthesis.
 
