@@ -4,7 +4,9 @@ module dmem #(
     input  logic        clk,
     input  logic        mem_write,
     input  logic [2:0]  funct3,    // Load/store width & signedness
+    /* verilator lint_off UNUSEDSIGNAL */
     input  logic [31:0] addr,      // Byte address from ALU
+    /* verilator lint_on UNUSEDSIGNAL */
     input  logic [31:0] wdata,     // Write data from rs2
     output logic [31:0] rdata      // Sign/zero-extended read data
 );

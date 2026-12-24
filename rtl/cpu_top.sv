@@ -27,7 +27,9 @@ module cpu_top #(
 
     // Control signals
     logic        reg_write;
+    /* verilator lint_off UNUSEDSIGNAL */
     logic        mem_read;
+    /* verilator lint_on UNUSEDSIGNAL */
     logic        mem_write;
     logic [1:0]  alu_src_a;
     logic        alu_src_b;

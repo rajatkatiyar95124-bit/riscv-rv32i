@@ -2,7 +2,9 @@ module imem #(
     parameter int MEM_WORDS = 1024,
     parameter     INIT_FILE = ""
 ) (
+    /* verilator lint_off UNUSEDSIGNAL */
     input  logic [31:0] addr,
+    /* verilator lint_on UNUSEDSIGNAL */
     output logic [31:0] instr
 );
 
