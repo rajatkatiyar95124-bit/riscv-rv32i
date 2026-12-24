@@ -89,7 +89,7 @@ make lint
 make clean
 ```
 
-## Synthesis Results (Yosys 0.52 â€” Lattice iCE40)
+## Synthesis Results (Yosys 0.52 Ã¢â‚¬â€ Lattice iCE40)
 
 | Configuration | `SB_LUT4` | Flip-Flops | `SB_CARRY` | Total Cells |
 | :--- | :---: | :---: | :---: | :---: |
@@ -109,11 +109,23 @@ FIB(10) = 55
 FIB(10) DEMO: 3 passed, 0 failed | Cycles = 1906 (CPI = 1.00)
 ```
 
+## 5-Stage Pipelined Core (`cpu_pipe`) — 3-Way Benchmark (`fib(10) = 55`)
+
+`rtl/cpu_pipe.sv` implements a classic `IF -> ID -> EX -> MEM -> WB` pipeline with `EX->EX` and `MEM->EX` forwarding (`rtl/forwarding_unit.sv`), WB-to-ID register bypass, load-use stall detection, and static predict-not-taken branch/jump flushing (`rtl/hazard_unit.sv`). Verified bit-for-bit against the single-cycle golden core across all 32 registers (`1,521 / 1,521` total suite checks passing).
+
+| Architecture | `fib(10)` Cycles | Retired Insts | Data Stalls | Branch/Jump Redirects | CPI |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Single-Cycle (`cpu_top`)** | 1,906 | 1,906 | 0 | 0 | **1.00** |
+| **5-Stage Pipeline — Stall-Only** (`ENABLE_FWD=0`) | 3,630 | 1,906 | 822 | 450 | **1.90** |
+| **5-Stage Pipeline — Forwarding** (`ENABLE_FWD=1`) | **2,808** | 1,906 | **0** | 450 | **1.47** |
+
+> **Pipeline takeaway:** Forwarding eliminates all **822** data-hazard stall cycles on recursive `fib(10)` (**22.6% fewer cycles**, CPI `1.90 -> 1.47`) for just **+11.4% LUT4** overhead (`+329 SB_LUT4`, `+607` pipeline register FFs) over the single-cycle core. Remaining overhead is strictly the 2-cycle control-hazard penalty across 450 taken branches/calls/returns.
+
 ## Project Roadmap
 
 - [x] **Phase 1:** Full RV32I single-cycle core + 1,440 self-checking simulation tests
 - [x] **Phase 2:** Makefile automation, Verilator `-Wall` lint, GitHub Actions CI, README
 - [x] **Phase 3:** Synthesis verification (Yosys + Vivado Artix-7 utilization & Fmax)
 - [x] **Phase 4:** Compiled C demo program + memory-mapped console output
-- [ ] **Phase 5:** 5-stage pipeline (`IF/ID/EX/MEM/WB`) with forwarding, hazard stalls, and 3-way PPA/CPI comparison
+- [x] **Phase 5:** 5-stage pipeline (`IF/ID/EX/MEM/WB`) with forwarding, hazard stalls, and 3-way PPA/CPI comparison
 - [ ] **Phase 6:** Optional minimal CSRs (`mcycle`, `minstret`, `ecall`/`mret`)
