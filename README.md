@@ -89,7 +89,7 @@ make lint
 make clean
 ```
 
-## Synthesis Results (Yosys 0.52 — Lattice iCE40)
+## Synthesis Results (Yosys 0.52 â€” Lattice iCE40)
 
 | Configuration | `SB_LUT4` | Flip-Flops | `SB_CARRY` | Total Cells |
 | :--- | :---: | :---: | :---: | :---: |
@@ -98,11 +98,22 @@ make clean
 
 > **Architectural takeaway:** Single-cycle combinational data-memory reads cannot infer synchronous FPGA Block RAM (`SB_RAM40_4K`), forcing Yosys to map all 4 KB (32,768 bits) into flip-flops and mux LUTs. Separating external memories yields a compact **2,896-LUT** RV32I core (`992` regfile FFs + `30` aligned PC FFs).
 
+## End-to-End Demo: Recursive `fib(10)`
+
+A two-pass Python RV32I assembler (`programs/asm.py`) compiles recursive Fibonacci (`programs/fib.s`, 58 instructions) into `programs/fib.hex`. Running `tb/tb_fib.sv` exercises nested stack frames (`sp` at `0x7FC`), `jal`/`ret` call-return chains, and memory-mapped console output at `0x1000_0000`:
+
+```text
+--- CPU MMIO CONSOLE OUTPUT ---
+FIB(10) = 55
+-------------------------------
+FIB(10) DEMO: 3 passed, 0 failed | Cycles = 1906 (CPI = 1.00)
+```
+
 ## Project Roadmap
 
 - [x] **Phase 1:** Full RV32I single-cycle core + 1,440 self-checking simulation tests
 - [x] **Phase 2:** Makefile automation, Verilator `-Wall` lint, GitHub Actions CI, README
 - [x] **Phase 3:** Synthesis verification (Yosys + Vivado Artix-7 utilization & Fmax)
-- [ ] **Phase 4:** Compiled C demo program + memory-mapped console output
+- [x] **Phase 4:** Compiled C demo program + memory-mapped console output
 - [ ] **Phase 5:** 5-stage pipeline (`IF/ID/EX/MEM/WB`) with forwarding, hazard stalls, and 3-way PPA/CPI comparison
 - [ ] **Phase 6:** Optional minimal CSRs (`mcycle`, `minstret`, `ecall`/`mret`)
