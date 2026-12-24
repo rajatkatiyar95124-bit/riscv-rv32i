@@ -93,7 +93,8 @@ make clean
 
 | Configuration | `SB_LUT4` | Flip-Flops | `SB_CARRY` | Total Cells |
 | :--- | :---: | :---: | :---: | :---: |
-| **Standalone RV32I Single-Cycle Core** (`imem`/`dmem` external) | **2,896** | **1,026** | **153** | **4,082** |
+| **Standalone Single-Cycle Core (`cpu_top`)** (`imem`/`dmem` external) | **2,896** | **1,026** | **153** | **4,082** |
+| **Standalone 5-Stage Pipelined Core (`cpu_pipe`)** (`ENABLE_FWD=1`, ext. mem) | **3,225** | **1,633** | **153** | **5,020** |
 | **Full SoC w/ 4 KB Async-Read DMEM** (in-fabric RAM) | 36,611 | 33,795 | 153 | 70,566 |
 
 > **Architectural takeaway:** Single-cycle combinational data-memory reads cannot infer synchronous FPGA Block RAM (`SB_RAM40_4K`), forcing Yosys to map all 4 KB (32,768 bits) into flip-flops and mux LUTs. Separating external memories yields a compact **2,896-LUT** RV32I core (`992` regfile FFs + `30` aligned PC FFs).
