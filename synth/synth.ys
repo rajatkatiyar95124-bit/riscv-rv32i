@@ -11,5 +11,5 @@ read_verilog -sv -DSYNTHESIS -Irtl \
 
 hierarchy -check -top cpu_top
 synth_ice40 -top cpu_top
+ltp -noff
 stat
-ltp
