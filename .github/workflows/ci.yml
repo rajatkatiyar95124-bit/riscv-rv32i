@@ -14,13 +14,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Icarus Verilog and Verilator
+      - name: Install Icarus Verilog, Verilator, and Yosys
         run: |
           sudo apt-get update
-          sudo apt-get install -y iverilog verilator
+          sudo apt-get install -y iverilog verilator yosys
 
       - name: Run self-checking testbenches
         run: make test
 
       - name: Run Verilator strict lint
         run: make lint
+
+      - name: Run Yosys iCE40 synthesis
+        run: make synth
